@@ -79,4 +79,21 @@ describe('validate', () => {
       config.port.should.equal(customConfig.port);
     });
   });
+
+  describe('ignoreStartsWith', () => {
+    it('uses the default prefix when omitted from a partial config', () => {
+      chai.expect(validate({ title: 'Custom title' }).ignoreStartsWith)
+        .to.equal(defaultConfig.ignoreStartsWith);
+    });
+
+    it('uses the default prefix when given a non-string value', () => {
+      chai.expect(validate({ ignoreStartsWith: false }).ignoreStartsWith)
+        .to.equal(defaultConfig.ignoreStartsWith);
+    });
+
+    it('keeps a custom prefix independently of the dashboard path', () => {
+      chai.expect(validate({ path: false, ignoreStartsWith: '/internal' }).ignoreStartsWith)
+        .to.equal('/internal');
+    });
+  });
 });

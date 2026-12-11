@@ -37,7 +37,7 @@ module.exports = config => {
       ? mungeChartVisibility(config.chartVisibility)
       : defaultConfig.chartVisibility;
   config.ignoreStartsWith =
-    typeof config.path === 'string'
+    typeof config.ignoreStartsWith === 'string'
       ? config.ignoreStartsWith
       : defaultConfig.ignoreStartsWith;
 
